@@ -1,0 +1,125 @@
+name: Sync Lucide Plus
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'icons/**'
+      - 'lab/**'
+      - 'groups/**'
+      - 'plus/**'
+  workflow_dispatch:
+    inputs:
+      targets:
+        description: 'Comma-separated targets (swift,rust,kotlin,gtk,svelte,archive or all)'
+        required: false
+        default: 'all'
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    env:
+      TARGETS: ${{ inputs.targets || 'all' }}
+    steps:
+      - name: Checkout hub repo
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+
+      - name: Blend icons and generate target packages
+        run: |
+          mkdir -p ../targets
+          node plus/sync.mts --out-root=../targets --targets="$TARGETS"
+          VERSION="$(git describe --tags --abbrev=0 | sed 's/^v//')"
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+
+      - name: Commit updated registry and changelog to hub
+        run: |
+          if [ -n "$(git status --porcelain plus/icon-registry.json plus/CHANGELOG-ICONS.md)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add plus/icon-registry.json plus/CHANGELOG-ICONS.md
+            git commit -m "chore(plus): sync icon registry for ${VERSION} [skip ci]"
+            git push origin HEAD:main
+          else
+            echo "Registry and changelog unchanged."
+          fi
+
+      - name: Publish archival zip release on hub
+        if: contains(env.TARGETS, 'all') || contains(env.TARGETS, 'archive')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          ZIP="plus/dist/lucide-plus-${VERSION}.zip"
+          TAG="plus-v${VERSION}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$ZIP" --clobber
+          else
+            gh release create "$TAG" "$ZIP" \
+              --title "lucide-plus ${VERSION}" \
+              --notes-file plus/CHANGELOG-ICONS.md
+          fi
+
+      - name: Push generated updates to sibling repos
+        if: env.PLUS_SYNC_TOKEN != ''
+        env:
+          PLUS_SYNC_TOKEN: ${{ secrets.PLUS_SYNC_TOKEN }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          set -euo pipefail
+
+          sync_repo() {
+            local target="$1"
+            local repo="lucide-plus-${target}"
+            local src="../targets/${repo}"
+            local work="../push-${repo}"
+
+            if [ ! -d "$src" ]; then
+              echo "Skipping ${repo} (not generated)"
+              return 0
+            fi
+
+            echo "=== Syncing ${OWNER}/${repo} (${VERSION}) ==="
+            rm -rf "$work"
+            git clone "https://x-access-token:${PLUS_SYNC_TOKEN}@github.com/${OWNER}/${repo}.git" "$work"
+
+            # Replace tracked files while keeping .git intact
+            find "$work" -mindepth 1 -maxdepth 1 ! -name '.git' -exec rm -rf {} +
+            cp -a "$src"/. "$work"/
+
+            pushd "$work" >/dev/null
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A
+
+            if [ -n "$(git status --porcelain)" ]; then
+              git commit -m "chore: sync lucide-plus ${VERSION}"
+              git push origin HEAD:main
+            else
+              echo "No file changes for ${repo}."
+            fi
+
+            if git ls-remote --tags origin "refs/tags/${VERSION}" | grep -q "${VERSION}"; then
+              echo "Tag ${VERSION} already exists on ${repo}."
+            else
+              git tag "${VERSION}"
+              git push origin "${VERSION}"
+            fi
+            popd >/dev/null
+          }
+
+          for t in swift rust kotlin gtk svelte; do
+            if [[ "$TARGETS" == "all" || ",$TARGETS," == *",$t,"* ]]; then
+              sync_repo "$t"
+            fi
+          done
