@@ -1,10 +1,10 @@
 {
-  "version": "plus-v1.96.0",
-  "updatedAt": "2026-12-24T22:32:00.642Z",
+  "version": "plus-vplus-v1.96.0",
+  "updatedAt": "2026-12-31T17:15:29.980Z",
   "counts": {
-    "core": 2212,
-    "lab": 363,
-    "total": 2575
+    "core": 2228,
+    "lab": 362,
+    "total": 2590
   },
   "icons": {
     "a-arrow-down": {
@@ -447,6 +447,10 @@
       "source": "core",
       "hash": "967e853072f4547a53315741eaa10034e1790aa71ffd7e4a892a408bd8b787e3"
     },
+    "arrows-out-vertical-in-horizontal": {
+      "source": "core",
+      "hash": "1c9d61bc2f74adf84406b3d99a6c5c9b1e8779172ca94fbc82de40dbcf609a17"
+    },
     "arrows-to-axis-dashed-horizontal": {
       "source": "core",
       "hash": "0f6a99c8920b8ce230d026514ec1eba0cbc176c0dc2b42c71ed5f6a307da9e91"
@@ -670,6 +674,10 @@
     "banknote": {
       "source": "core",
       "hash": "212d628014554424ec0041ab56e8869149d255b7077cfd6977d4ab2be32e8cb1"
+    },
+    "banknote-arrow-bend-up-left": {
+      "source": "core",
+      "hash": "e60e2b4100a892fced3be2c0abe3e2087293367f91996f1de71689b04455f36d"
     },
     "banknote-arrow-down": {
       "source": "core",
@@ -2567,6 +2575,10 @@
       "source": "lab",
       "hash": "d77890557a5bfbb9ca41c4d8d66c0cac4fc92a3201c5092e5a194208b51037b2"
     },
+    "clothes-iron": {
+      "source": "core",
+      "hash": "c509be3e6cf9972c79d1ed2d0a13e4cd7b1f1716a8bc1664ce33bafd0d7cedc2"
+    },
     "cloud": {
       "source": "core",
       "hash": "dbc7ed03240659b66d88b7a54c46bca564f432b165c91f934adfdd0b3a9eef11"
@@ -4003,6 +4015,10 @@
       "source": "core",
       "hash": "91cbd2dee210caa4e5b314f4f091e7613d4a50611418c6f634a3eba45d4f73f9"
     },
+    "folder-off": {
+      "source": "core",
+      "hash": "b02b10ed9a74789ad79d92670d8cede88ef9eafb689eaf1398117524625fb746"
+    },
     "folder-open": {
       "source": "core",
       "hash": "ee57452b40e71df310214091dd9da1941a397c83197b8ff8d7ae66dd4242578b"
@@ -4935,10 +4951,6 @@
       "source": "lab",
       "hash": "671767363d0d7c0f78676629087da985b7619e95e55c091df20077d810ccf9c5"
     },
-    "iron": {
-      "source": "lab",
-      "hash": "0f43edb1f334fb82a31712c091f135916bb483706fe707ea3eaeaea179091b7e"
-    },
     "iron-off": {
       "source": "lab",
       "hash": "950c96a59951983a31ffe774cb05bf2022dd998f188e9eb4ff1b37391dfb0664"
@@ -5822,6 +5834,14 @@
     "mask-snorkel": {
       "source": "lab",
       "hash": "f57ebcfa89416feaf4f3964a472d8a1c7af95af81adb70744e5a98509acfebce"
+    },
+    "material-roll": {
+      "source": "core",
+      "hash": "50b4e4f59fef882d58cd57271666a953711d52e0e5fafba1bd741f531f342d5d"
+    },
+    "material-roll-off": {
+      "source": "core",
+      "hash": "3625993573204c31c88de560eced4fc3d989f0862dbb3547ccede6bcd46158b3"
     },
     "maximize": {
       "source": "core",
@@ -8035,6 +8055,10 @@
       "source": "core",
       "hash": "d189bd36f91ed99ba4563e21485ef90629e51ab9ef9c669af72f8729d8b77e8e"
     },
+    "smartphone-music": {
+      "source": "core",
+      "hash": "f6ef979d90593574a743e6f6c5e685e65de4d4e75ec94483821fe1bd428d106e"
+    },
     "smartphone-nfc": {
       "source": "core",
       "hash": "15e37d1384d35a72f0991f906fbd70ac2f8b2d506d7bbe11f038dfde0f0a18fa"
@@ -8917,7 +8941,7 @@
     },
     "subscript": {
       "source": "core",
-      "hash": "d502e0e0a2d6efb8893cf01cbe85ccb03fa479b73bea723473da6a212d061f83"
+      "hash": "cd6a8479a54980eff188a695bec3314c3ac230fb569a5e48ceabad53c3c49700"
     },
     "summary": {
       "source": "core",
@@ -8965,7 +8989,7 @@
     },
     "superscript": {
       "source": "core",
-      "hash": "12f49f9a5e23d008d6fb5ce4d8103e611b696820a192b310b34617836a3fa2f6"
+      "hash": "f5b7b3e4cc8e7d097af312529894c899925b0dabd0175d75bc72c5f189b2fd2b"
     },
     "surfboard": {
       "source": "lab",
@@ -9235,6 +9259,10 @@
       "source": "core",
       "hash": "ddfbc4976f2a6f607936146a2b03c8373f64cc159df1cb4a8c03255084c16829"
     },
+    "text-margins": {
+      "source": "core",
+      "hash": "ba88d7aba061fd19fbde5e0b12bd4df488d506c39e9ab0f9de8ac23b66ea8975"
+    },
     "text-pen": {
       "source": "core",
       "hash": "bc750fda91e4d5de8a820a0ecc3346e0ed1fc84b7906c4e7c8b4af2a5844bea3"
@@ -9482,6 +9510,10 @@
     "trash-off": {
       "source": "core",
       "hash": "0f3587b3174aea29604cfe4e556b3f32557c1d002aecd79d1ae5ac8dfb361d2a"
+    },
+    "trash-rotate-ccw": {
+      "source": "core",
+      "hash": "f3eedd83562757d9a4eeff865a949547fe064a0f1e565e5a1cafc8348c6cda2c"
     },
     "tree-deciduous": {
       "source": "core",
@@ -9809,19 +9841,27 @@
     },
     "users": {
       "source": "core",
-      "hash": "eeed488a1ec95ba730dd69996536fb65061d6ea273afb2429ae47e65eebf401c"
+      "hash": "7f096afebd9d289021112ddc7a7b9f32d46a55c1a4009d8acbfe63c43c47200e"
     },
     "users-collaboration": {
       "source": "core",
       "hash": "2fcd9dbaf8e5a5b5028f7f02267ef46f6175c3bdde39ae360f685579ee275906"
     },
+    "users-plus": {
+      "source": "core",
+      "hash": "caad86185738605741b2d127c2d96d9d6ff45b6fce7aebfc7c0877007ac49f15"
+    },
     "users-round": {
       "source": "core",
-      "hash": "8b41ee3ada1609e25a410d64056aa333952cf27d770f0c379a100065270de7f7"
+      "hash": "a9eb8df8f4f5639f4e7c00f8b18f3c62e09785a922955361aee299003b409052"
     },
     "users-round-collaboration": {
       "source": "core",
       "hash": "1701a10c0d49bc444f2d560b4092dc189bf6f4d3e0ae9cb4e8453ae3809f8aaa"
+    },
+    "users-round-plus": {
+      "source": "core",
+      "hash": "1a7e38b830280e0ec994ed5f77010e928788fb9d0b0c2e3fb31285bd3048ab49"
     },
     "utensils": {
       "source": "core",
@@ -9982,6 +10022,26 @@
     "warehouse": {
       "source": "core",
       "hash": "709f50b56a6808e03de3f0d3a9dc74234825d1dd162382cc87460e414e1eb915"
+    },
+    "warehouse-arrow-down": {
+      "source": "core",
+      "hash": "7c5f1ecabdfb10cd8e8f94983a23f7043437895f66f6fff8ccf4a015cb646b00"
+    },
+    "warehouse-arrow-up": {
+      "source": "core",
+      "hash": "9a7054cb6ba00b1157fa6a365c5efa7ca36f7fa4208a56163acd007f6feae9c7"
+    },
+    "warehouse-lock": {
+      "source": "core",
+      "hash": "e058c5f77695282d50f32f4a32b989a041cbbbced1b9320c7803232ce4d45d6f"
+    },
+    "warehouse-opened": {
+      "source": "core",
+      "hash": "5fd048e688478e37e56468a56aee9e3e4f94535f1fcada88a5b7d0a1e38b8687"
+    },
+    "warehouse-plug": {
+      "source": "core",
+      "hash": "3e643ff51b25f5032827a89fab2ae360dbc5d464924673d8b8183251c15e9907"
     },
     "warehouse-waves": {
       "source": "core",
